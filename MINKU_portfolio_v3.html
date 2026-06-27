@@ -1,0 +1,339 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<h2 class="sr-only" style="position:absolute;left:-9999px;">MINKU 피아노 크리에이터 포트폴리오</h2>
+
+<style>
+:root {
+  --bg:       #F5F3F0;
+  --bg-card:  #FAFAF8;
+  --bg-hover: #EFEDE9;
+  --border:   #E0DDD8;
+  --border-mid:#CCCAC5;
+  --text:     #2A2825;
+  --text-sub: #6B6762;
+  --text-dim: #A8A49F;
+  --accent:   #2A2825;
+  --r: 6px;
+  --sidebar: 210px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+.wrap { display: flex; min-height: 600px; }
+
+/* SIDEBAR */
+.sb {
+  width: var(--sidebar); min-width: var(--sidebar);
+  background: var(--bg-card);
+  border-right: 0.5px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 0;
+}
+.sb-head {
+  padding: 1.25rem 1rem 1rem;
+  border-bottom: 0.5px solid var(--border);
+}
+.sb-name { font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: var(--text); }
+.sb-tag  { font-family: 'Noto Sans Mono', monospace; font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+.nav-lbl {
+  font-family: 'Noto Sans Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-dim); padding: 1.1rem 1rem 0.3rem;
+}
+.ni {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 1rem; font-size: 12px; color: var(--text-sub);
+  cursor: pointer; transition: background 0.12s, color 0.12s;
+  border-left: 2px solid transparent;
+}
+.ni i { font-size: 14px; width: 16px; text-align: center; }
+.ni:hover { background: var(--bg-hover); color: var(--text); }
+.ni.on { background: var(--bg-hover); color: var(--text); font-weight: 500; border-left-color: var(--text); }
+
+.sb-foot {
+  margin-top: auto; padding: 1rem;
+  border-top: 0.5px solid var(--border);
+  font-family: 'Noto Sans Mono', monospace;
+  font-size: 9px; color: var(--text-dim); line-height: 1.9;
+}
+
+/* MAIN */
+.main { flex: 1; min-width: 0; padding: 2rem 2.25rem; overflow-y: auto; max-height: 700px; }
+
+.panel { display: none; }
+.panel.on { display: block; }
+
+.pg-title { font-size: 20px; font-weight: 500; margin-bottom: 3px; color: var(--text); }
+.pg-sub {
+  font-family: 'Noto Sans Mono', monospace; font-size: 10px;
+  color: var(--text-dim); margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--border);
+}
+
+.callout {
+  background: var(--bg-hover);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.9rem 1.1rem;
+  font-size: 12.5px; line-height: 1.8;
+  color: var(--text-sub); margin-bottom: 1.5rem;
+}
+
+.sh {
+  font-family: 'Noto Sans Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-dim); margin: 1.75rem 0 0.75rem;
+  padding-bottom: 0.45rem; border-bottom: 0.5px solid var(--border);
+}
+
+/* PROP TABLE */
+.pt { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; }
+.pt td { padding: 8px 0; vertical-align: top; font-size: 12.5px; border-bottom: 0.5px solid var(--border); line-height: 1.7; }
+.pt td:first-child { width: 130px; min-width: 130px; font-family: 'Noto Sans Mono', monospace; font-size: 10px; color: var(--text-dim); padding-right: 1.25rem; }
+
+/* SNS */
+.sns-list { display: flex; flex-direction: column; gap: 5px; }
+.sns-a {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 12px; background: var(--bg-card);
+  border: 0.5px solid var(--border); border-radius: var(--r);
+  text-decoration: none; color: var(--text); font-size: 12.5px;
+  transition: background 0.12s, border-color 0.12s;
+}
+.sns-a:hover { background: var(--bg-hover); border-color: var(--border-mid); }
+.sns-a i { font-size: 15px; color: var(--text-dim); width: 18px; text-align: center; }
+.sns-a .hdl { font-family: 'Noto Sans Mono', monospace; font-size: 10px; color: var(--text-dim); margin-left: auto; }
+
+/* VIDEO */
+.vg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+.vc { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.vc iframe { display: block; width: 100%; border: 0; }
+.vl { font-family: 'Noto Sans Mono', monospace; font-size: 9px; color: var(--text-dim); padding: 6px 9px; border-top: 0.5px solid var(--border); }
+
+.plc { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--r); overflow: hidden; margin-bottom: 1.25rem; }
+.plc iframe { display: block; width: 100%; border: 0; }
+.pll { font-family: 'Noto Sans Mono', monospace; font-size: 9px; color: var(--text-dim); padding: 7px 10px; border-top: 0.5px solid var(--border); }
+
+/* COMMISSION */
+.cb { border: 0.5px solid var(--border); border-radius: var(--r); margin-bottom: 8px; overflow: hidden; background: var(--bg-card); }
+.ch {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 14px; background: var(--bg-hover);
+  border-bottom: 0.5px solid var(--border);
+}
+.ct { font-size: 12.5px; font-weight: 500; color: var(--text); }
+.cp { font-family: 'Noto Sans Mono', monospace; font-size: 12px; color: var(--text-sub); }
+.co {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--text-sub);
+  padding: 7px 14px; border-bottom: 0.5px solid var(--border); gap: 1rem;
+}
+.co:last-child { border-bottom: none; }
+.cop { font-family: 'Noto Sans Mono', monospace; font-size: 11.5px; color: var(--text); white-space: nowrap; }
+
+/* FORM */
+.fb { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--r); padding: 1.25rem; }
+.fr { margin-bottom: 1rem; }
+.fl { display: block; font-family: 'Noto Sans Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 5px; }
+.fc {
+  width: 100%; background: var(--bg);
+  border: 0.5px solid var(--border); border-radius: var(--r);
+  padding: 7px 10px; font-size: 12.5px;
+  font-family: 'Noto Sans KR', sans-serif; color: var(--text);
+  outline: none; transition: border-color 0.15s; appearance: none;
+}
+.fc:focus { border-color: var(--border-mid); }
+.fc::placeholder { color: var(--text-dim); }
+.fn { font-family: 'Noto Sans Mono', monospace; font-size: 9px; color: var(--text-dim); margin-top: 4px; }
+.f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cbtn {
+  font-family: 'Noto Sans Mono', monospace; font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 20px; background: var(--text); color: var(--bg-card);
+  border: none; border-radius: var(--r); cursor: pointer;
+  transition: opacity 0.15s; margin-top: 1.1rem;
+}
+.cbtn:hover { opacity: 0.75; }
+.cok { font-family: 'Noto Sans Mono', monospace; font-size: 10px; color: var(--text-dim); margin-top: 8px; min-height: 1.2em; }
+</style>
+
+<div class="wrap">
+  <div class="sb">
+    <div class="sb-head">
+      <div class="sb-name">MINKU</div>
+      <div class="sb-tag">피아노 크리에이터 · 2004</div>
+    </div>
+    <div class="nav-lbl">메뉴</div>
+    <div class="ni on" onclick="go('profile',this)"><i class="ti ti-user" aria-hidden="true"></i> 프로필</div>
+    <div class="ni" onclick="go('cover',this)"><i class="ti ti-player-play" aria-hidden="true"></i> Piano Cover</div>
+    <div class="ni" onclick="go('work',this)"><i class="ti ti-music" aria-hidden="true"></i> Work</div>
+    <div class="ni" onclick="go('comm',this)"><i class="ti ti-file-invoice" aria-hidden="true"></i> 커미션 &amp; 요금표</div>
+    <div class="ni" onclick="go('contact',this)"><i class="ti ti-mail" aria-hidden="true"></i> 문의하기</div>
+    <div class="sb-foot">sion9750@naver.com<br>zion7170@gmail.com</div>
+  </div>
+
+  <div class="main">
+
+    <!-- 프로필 -->
+    <div class="panel on" id="p-profile">
+      <div class="pg-title">MINKU</div>
+      <div class="pg-sub">피아노 크리에이터 · Piano Creator</div>
+      <div class="callout">
+        🎹 피아노 크리에이터를 하고 있는 MINKU 라고 합니다 :)<br>
+        just 2004 PIANO MAN🎹<br>
+        Connect / sion9750@naver.com &amp; DM
+      </div>
+      <div class="sh">기본 정보</div>
+      <table class="pt">
+        <tr><td>전공</td><td>2024 서경대학교 실용음악학부 피아노 전공</td></tr>
+        <tr><td>밴드</td><td>밴드 놈코어 건반 &amp; 밴드마스터</td></tr>
+        <tr><td>이메일</td><td>sion9750@naver.com &amp; zion7170@gmail.com</td></tr>
+      </table>
+      <div class="sh">활동 이력</div>
+      <table class="pt">
+        <tr><td>2024</td><td>서울예술대학교 &amp; 동아방송예술대학교 &amp; 서경대학교 &amp; 홍익대학교 연합공연 <strong>'열대아'</strong> 참여</td></tr>
+        <tr><td>2024</td><td>기장임랑 해변대학가요제 밴드 놈코어 <strong>은상 수상</strong></td></tr>
+        <tr><td>2025</td><td>한강 대학가요제 밴드 놈코어 <strong>은상 수상</strong></td></tr>
+        <tr><td>2025</td><td>밴드 놈코어 단독 콘서트 공연</td></tr>
+      </table>
+      <div class="sh">SNS / 링크</div>
+      <div class="sns-list">
+        <a class="sns-a" href="https://www.youtube.com/@_minku_minku_" target="_blank">
+          <i class="ti ti-brand-youtube" aria-hidden="true"></i> YouTube <span class="hdl">@_minku_minku_</span>
+        </a>
+        <a class="sns-a" href="https://www.instagram.com/_ysion1226_/" target="_blank">
+          <i class="ti ti-brand-instagram" aria-hidden="true"></i> Instagram <span class="hdl">@_ysion1226_</span>
+        </a>
+        <a class="sns-a" href="https://x.com/_MINKU_1226_" target="_blank">
+          <i class="ti ti-brand-x" aria-hidden="true"></i> X (Twitter) <span class="hdl">@_MINKU_1226_</span>
+        </a>
+        <a class="sns-a" href="https://www.tiktok.com/@minku1226" target="_blank">
+          <i class="ti ti-brand-tiktok" aria-hidden="true"></i> TikTok <span class="hdl">@minku1226</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Piano Cover -->
+    <div class="panel" id="p-cover">
+      <div class="pg-title">Piano Cover</div>
+      <div class="pg-sub">피아노 커버 재생목록</div>
+      <div class="sh">Piano Cover Playlist — 전체 재생</div>
+      <div class="plc">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PLQBk_lHYAPYcJhpw9ddMcwzZComCgucgH" height="340" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy" title="MINKU Piano Cover Playlist"></iframe>
+        <div class="pll">PIANO COVER — 재생목록 전체</div>
+      </div>
+    </div>
+
+    <!-- Work -->
+    <div class="panel" id="p-work">
+      <div class="pg-title">Work</div>
+      <div class="pg-sub">작업물 모음</div>
+      <div class="sh">Work Playlist — 전체 재생</div>
+      <div class="plc">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PLQBk_lHYAPYcmC4ffE0BOu6BNt5Q0tRBP" height="290" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy" title="MINKU Work Playlist"></iframe>
+        <div class="pll">WORK — 재생목록 1</div>
+      </div>
+      <div class="sh">개별 작업물</div>
+      <div class="vg">
+        <div class="vc"><iframe src="https://www.youtube.com/embed/kZdTJNC9iCk" height="150" allowfullscreen loading="lazy" title="Work 1"></iframe><div class="vl">Work #1</div></div>
+        <div class="vc"><iframe src="https://www.youtube.com/embed/3cMHNjqqMrQ" height="150" allowfullscreen loading="lazy" title="Work 2"></iframe><div class="vl">Work #2</div></div>
+        <div class="vc"><iframe src="https://www.youtube.com/embed/aqxePwGVC4E" height="150" allowfullscreen loading="lazy" title="Work 3"></iframe><div class="vl">Work #3</div></div>
+        <div class="vc"><iframe src="https://www.youtube.com/embed/U5qbC5lGnA0" height="150" allowfullscreen loading="lazy" title="Work 4"></iframe><div class="vl">Work #4</div></div>
+        <div class="vc"><iframe src="https://www.youtube.com/embed/LXc_uGVfC7U" height="150" allowfullscreen loading="lazy" title="Work 5"></iframe><div class="vl">Work #5</div></div>
+        <div class="vc"><iframe src="https://www.youtube.com/embed/-9kPSBK1_fc" height="150" allowfullscreen loading="lazy" title="Work 6"></iframe><div class="vl">Work #6</div></div>
+      </div>
+    </div>
+
+    <!-- 커미션 -->
+    <div class="panel" id="p-comm">
+      <div class="pg-title">커미션 &amp; 요금표</div>
+      <div class="pg-sub">믹싱 &amp; 마스터링, MR 제작, 피아노 세션까지 할 수 있는건 다 합니다.</div>
+      <div class="callout">언제든 편하게 문의 부탁 드립니다. 감사합니다!</div>
+      <div class="sh">서비스 목록</div>
+
+      <div class="cb">
+        <div class="ch"><div class="ct">일반 믹스</div><div class="cp">₩50,000</div></div>
+        <div class="co"><span>에디팅 + 믹싱 (최소 1트랙 이상 / 최대 12트랙)</span></div>
+      </div>
+      <div class="cb">
+        <div class="ch"><div class="ct">고급 믹스</div><div class="cp">₩100,000</div></div>
+        <div class="co"><span>에디팅 + 믹싱 (최소 12트랙 이상 / 50트랙 초과 시 추가금 ₩50,000 추가)</span></div>
+      </div>
+      <div class="cb">
+        <div class="ch"><div class="ct">마스터링</div><div class="cp">₩50,000</div></div>
+        <div class="co"><span>곡당 단가</span></div>
+      </div>
+      <div class="cb">
+        <div class="ch"><div class="ct">MR (INST) 제작</div><div class="cp">옵션별 상이</div></div>
+        <div class="co"><span>전체 편곡 + 믹싱</span><span class="cop">₩250,000</span></div>
+        <div class="co"><span>1트랙 어쿠스틱 편곡 + 믹싱</span><span class="cop">₩150,000</span></div>
+        <div class="co"><span>전체 편곡 + 믹싱 (1절만)</span><span class="cop">₩200,000</span></div>
+        <div class="co"><span>1트랙 어쿠스틱 편곡 + 믹싱 (1절만)</span><span class="cop">₩100,000</span></div>
+      </div>
+      <div class="cb">
+        <div class="ch"><div class="ct">피아노 세션</div><div class="cp">옵션별 상이</div></div>
+        <div class="co"><span>전체 피아노 편곡</span><span class="cop">₩150,000</span></div>
+        <div class="co"><span>1절 편곡</span><span class="cop">₩75,000</span></div>
+        <div class="co"><span>16마디 루프</span><span class="cop">₩30,000</span></div>
+      </div>
+    </div>
+
+    <!-- 문의 -->
+    <div class="panel" id="p-contact">
+      <div class="pg-title">문의하기</div>
+      <div class="pg-sub">신청 양식 작성 후 sion9750@naver.com 으로 보내주세요!</div>
+      <div class="callout">기본 마감 기한은 결제일로부터 10일 이내입니다.</div>
+      <div class="sh">신청 양식</div>
+      <div class="fb">
+        <div class="fr"><label class="fl">신청 커미션</label>
+          <select class="fc" id="fc1">
+            <option value="" disabled selected>선택하세요</option>
+            <option>일반 믹스 — ₩50,000</option>
+            <option>고급 믹스 — ₩100,000</option>
+            <option>마스터링 — ₩50,000</option>
+            <option>MR(INST) 제작 — 전체 편곡 + 믹싱 ₩250,000</option>
+            <option>MR(INST) 제작 — 1트랙 어쿠스틱 편곡 + 믹싱 ₩150,000</option>
+            <option>MR(INST) 제작 — 전체 편곡 + 믹싱 (1절만) ₩200,000</option>
+            <option>MR(INST) 제작 — 1트랙 어쿠스틱 편곡 + 믹싱 (1절만) ₩100,000</option>
+            <option>피아노 세션 — 전체 피아노 편곡 ₩150,000</option>
+            <option>피아노 세션 — 1절 편곡 ₩75,000</option>
+            <option>피아노 세션 — 16마디 루프 ₩30,000</option>
+          </select>
+        </div>
+        <div class="fr"><label class="fl">레퍼런스 곡</label><input type="text" class="fc" id="fc2" placeholder="아티스트명 - 곡명"></div>
+        <div class="fr"><label class="fl">요청 사항</label><textarea class="fc" id="fc3" rows="4" placeholder="자유롭게 작성해 주세요" style="resize:vertical;min-height:80px;"></textarea></div>
+        <div class="f2">
+          <div class="fr"><label class="fl">원하시는 마감 기한</label><input type="text" class="fc" id="fc4" placeholder="기본: 결제일로부터 10일 이내"></div>
+          <div class="fr"><label class="fl">연락처</label><input type="text" class="fc" id="fc5" placeholder="이메일 또는 SNS DM"></div>
+        </div>
+        <div class="fn">작성 후 sion9750@naver.com 으로 보내주세요!</div>
+        <button class="cbtn" onclick="copyForm()">양식 복사하기</button>
+        <div class="cok" id="cok"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function go(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
+  document.getElementById('p-' + id).classList.add('on');
+  el.classList.add('on');
+  document.querySelector('.main').scrollTop = 0;
+}
+function copyForm() {
+  const v = id => document.getElementById(id).value;
+  const text = `신청 커미션: ${v('fc1')}\n레퍼런스 곡: ${v('fc2')}\n요청 사항: ${v('fc3')}\n원하시는 마감 기한: ${v('fc4') || '기본 (결제일로부터 10일 이내)'}\n연락처: ${v('fc5')}`;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('cok').textContent = '복사 완료! sion9750@naver.com 으로 붙여넣기해서 보내주세요.';
+    setTimeout(() => { document.getElementById('cok').textContent = ''; }, 4000);
+  }).catch(() => {
+    document.getElementById('cok').textContent = '복사 실패 — 텍스트를 직접 선택해 주세요.';
+  });
+}
+</script>
