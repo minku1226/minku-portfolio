@@ -6,18 +6,18 @@
 <title>MINKU — 피아노 크리에이터 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
 :root {
-  --bg:        #F5F3F0;
-  --bg-card:   #FAFAF8;
-  --bg-hover:  #EFEDE9;
-  --border:    #E0DDD8;
-  --border-mid:#CCCAC5;
-  --text:      #2A2825;
-  --text-sub:  #6B6762;
-  --text-dim:  #A8A49F;
+  --bg:        #1C1C1C;
+  --bg-card:   #242424;
+  --bg-hover:  #2E2E2E;
+  --border:    #383838;
+  --border-mid:#4A4A4A;
+  --text:      #EDEDED;
+  --text-sub:  #B0B0B0;
+  --text-dim:  #6E6E6E;
   --r: 6px;
   --sidebar: 220px;
 }
@@ -27,7 +27,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   display: flex;
   min-height: 100vh;
 }
@@ -37,7 +37,7 @@ body {
   width: var(--sidebar);
   min-width: var(--sidebar);
   background: var(--bg-card);
-  border-right: 0.5px solid var(--border);
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -48,224 +48,319 @@ body {
 }
 .sb-head {
   padding: 1.4rem 1.1rem 1rem;
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
-.sb-name { font-size: 15px; font-weight: 500; color: var(--text); }
-.sb-tag  {
+.sb-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.sb-tag {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; color: var(--text-dim); margin-top: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-top: 4px;
 }
 .nav-lbl {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-dim); padding: 1.1rem 1.1rem 0.35rem;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 1.2rem 1.1rem 0.35rem;
 }
 .ni {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 1.1rem; font-size: 13px; color: var(--text-sub);
-  cursor: pointer; border-left: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 1.1rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  border-left: 2px solid transparent;
   transition: background 0.12s, color 0.12s;
 }
-.ni i { font-size: 14px; width: 17px; text-align: center; }
+.ni i { font-size: 15px; width: 17px; text-align: center; }
 .ni:hover { background: var(--bg-hover); color: var(--text); }
-.ni.on  { background: var(--bg-hover); color: var(--text); font-weight: 500; border-left-color: var(--text); }
+.ni.on { background: var(--bg-hover); color: var(--text); font-weight: 700; border-left-color: var(--text); }
+
 .sb-foot {
   margin-top: auto;
   padding: 1rem 1.1rem;
-  border-top: 0.5px solid var(--border);
+  border-top: 1px solid var(--border);
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; color: var(--text-dim); line-height: 1.9;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-dim);
+  line-height: 2;
 }
 
 /* MAIN */
 .main {
   margin-left: var(--sidebar);
-  flex: 1; min-width: 0;
-  padding: 2.25rem 2.75rem;
-  max-width: 900px;
+  flex: 1;
+  min-width: 0;
+  padding: 2.5rem 3rem;
+  max-width: 920px;
 }
 .panel { display: none; }
 .panel.on { display: block; }
 
-.pg-title { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.pg-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
 .pg-sub {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
   margin-bottom: 1.75rem;
   padding-bottom: 1.25rem;
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 .callout {
   background: var(--bg-hover);
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  padding: 0.9rem 1.1rem;
-  font-size: 13px; line-height: 1.85;
-  color: var(--text-sub); margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--text-sub);
+  margin-bottom: 1.5rem;
 }
 .sh {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--text-dim);
-  margin: 1.75rem 0 0.75rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 0.5px solid var(--border);
+  margin: 1.85rem 0 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 /* PROP TABLE */
 .pt { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; }
 .pt td {
-  padding: 8px 0; vertical-align: top;
-  font-size: 13px; line-height: 1.7;
-  border-bottom: 0.5px solid var(--border);
+  padding: 9px 0;
+  vertical-align: top;
+  font-size: 13.5px;
+  line-height: 1.7;
+  border-bottom: 1px solid var(--border);
 }
 .pt td:first-child {
-  width: 130px; min-width: 130px;
+  width: 130px;
+  min-width: 130px;
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
   padding-right: 1.25rem;
 }
+.pt td:last-child { font-weight: 400; color: var(--text-sub); }
+.pt td strong { color: var(--text); font-weight: 700; }
 
 /* SNS */
-.sns-list { display: flex; flex-direction: column; gap: 5px; }
+.sns-list { display: flex; flex-direction: column; gap: 6px; }
 .sns-a {
-  display: flex; align-items: center; gap: 9px;
-  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
   background: var(--bg-card);
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  text-decoration: none; color: var(--text); font-size: 13px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
   transition: background 0.12s, border-color 0.12s;
 }
 .sns-a:hover { background: var(--bg-hover); border-color: var(--border-mid); }
-.sns-a i { font-size: 16px; color: var(--text-dim); width: 18px; text-align: center; }
+.sns-a i { font-size: 16px; color: var(--text-sub); width: 18px; text-align: center; }
 .sns-a .hdl {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; color: var(--text-dim); margin-left: auto;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-left: auto;
 }
 
 /* VIDEO */
 .vg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
 .vc {
   background: var(--bg-card);
-  border: 0.5px solid var(--border);
-  border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
 }
 .vc iframe { display: block; width: 100%; border: 0; }
 .vl {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; color: var(--text-dim);
-  padding: 6px 9px;
-  border-top: 0.5px solid var(--border);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
 }
 .plc {
   background: var(--bg-card);
-  border: 0.5px solid var(--border);
-  border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
   margin-bottom: 1.25rem;
 }
 .plc iframe { display: block; width: 100%; border: 0; }
 .pll {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; color: var(--text-dim);
-  padding: 7px 10px;
-  border-top: 0.5px solid var(--border);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 8px 11px;
+  border-top: 1px solid var(--border);
 }
 
 /* COMMISSION */
 .cb {
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  margin-bottom: 8px; overflow: hidden;
+  margin-bottom: 9px;
+  overflow: hidden;
   background: var(--bg-card);
 }
 .ch {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
   background: var(--bg-hover);
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
-.ct { font-size: 13px; font-weight: 500; }
-.cp { font-family: 'Noto Sans Mono', monospace; font-size: 12px; color: var(--text-sub); }
+.ct { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.cp {
+  font-family: 'Noto Sans Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
 .co {
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 12.5px; color: var(--text-sub);
-  padding: 7px 14px;
-  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-sub);
+  padding: 8px 15px;
+  border-bottom: 1px solid var(--border);
   gap: 1rem;
 }
 .co:last-child { border-bottom: none; }
 .cop {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 12px; color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
   white-space: nowrap;
 }
 
 /* FORM */
 .fb {
   background: var(--bg-card);
-  border: 0.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  padding: 1.4rem;
+  padding: 1.5rem;
 }
-.fr { margin-bottom: 1rem; }
+.fr { margin-bottom: 1.1rem; }
 .fl {
   display: block;
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-dim); margin-bottom: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
 }
 .fc {
-  width: 100%; background: var(--bg);
-  border: 0.5px solid var(--border);
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  padding: 8px 11px; font-size: 13px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 400;
   font-family: 'Noto Sans KR', sans-serif;
-  color: var(--text); outline: none;
+  color: var(--text);
+  outline: none;
   transition: border-color 0.15s;
   appearance: none;
 }
 .fc:focus { border-color: var(--border-mid); }
 .fc::placeholder { color: var(--text-dim); }
+option { background: var(--bg-card); color: var(--text); }
 .fn {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 9px; color: var(--text-dim); margin-top: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-top: 5px;
 }
-.f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cbtn {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 9px 22px;
-  background: var(--text); color: var(--bg-card);
-  border: none; border-radius: var(--r);
-  cursor: pointer; transition: opacity 0.15s;
-  margin-top: 1.1rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 1.2rem;
 }
-.cbtn:hover { opacity: 0.75; }
+.cbtn:hover { opacity: 0.8; }
 .cok {
   font-family: 'Noto Sans Mono', monospace;
-  font-size: 10px; color: var(--text-dim);
-  margin-top: 8px; min-height: 1.2em;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-top: 9px;
+  min-height: 1.2em;
 }
 
-/* MOBILE TOGGLE */
+/* MOBILE */
 .mob-btn {
   display: none;
   position: fixed; top: 12px; left: 12px; z-index: 200;
-  background: var(--bg-card); border: 0.5px solid var(--border);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  width: 36px; height: 36px;
+  width: 38px; height: 38px;
   align-items: center; justify-content: center;
-  cursor: pointer; font-size: 18px; color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text);
 }
 @media (max-width: 680px) {
   .sb { transform: translateX(-100%); transition: transform 0.2s; }
   .sb.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 1.5rem 1.25rem; padding-top: 3.5rem; }
+  .main { margin-left: 0; padding: 1.5rem 1.25rem; padding-top: 3.75rem; }
   .mob-btn { display: flex; }
   .vg { grid-template-columns: 1fr; }
   .f2 { grid-template-columns: 1fr; }
-  .pg-title { font-size: 18px; }
+  .pg-title { font-size: 20px; }
 }
 </style>
 </head>
@@ -340,7 +435,7 @@ body {
     <div class="sh">Piano Cover Playlist — 전체 재생</div>
     <div class="plc">
       <iframe src="https://www.youtube.com/embed/videoseries?list=PLQBk_lHYAPYcJhpw9ddMcwzZComCgucgH"
-        height="380" allowfullscreen
+        height="400" allowfullscreen
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         loading="lazy" title="MINKU Piano Cover Playlist"></iframe>
       <div class="pll">PIANO COVER — 재생목록 전체</div>
@@ -354,7 +449,7 @@ body {
     <div class="sh">Work Playlist — 전체 재생</div>
     <div class="plc">
       <iframe src="https://www.youtube.com/embed/videoseries?list=PLQBk_lHYAPYcmC4ffE0BOu6BNt5Q0tRBP"
-        height="320" allowfullscreen
+        height="340" allowfullscreen
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         loading="lazy" title="MINKU Work Playlist"></iframe>
       <div class="pll">WORK — 재생목록 1</div>
@@ -362,37 +457,37 @@ body {
     <div class="sh">개별 작업물</div>
     <div class="vg">
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/kZdTJNC9iCk" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/kZdTJNC9iCk" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 1"></iframe>
         <div class="vl">Work #1</div>
       </div>
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/3cMHNjqqMrQ" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/3cMHNjqqMrQ" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 2"></iframe>
         <div class="vl">Work #2</div>
       </div>
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/aqxePwGVC4E" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/aqxePwGVC4E" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 3"></iframe>
         <div class="vl">Work #3</div>
       </div>
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/U5qbC5lGnA0" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/U5qbC5lGnA0" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 4"></iframe>
         <div class="vl">Work #4</div>
       </div>
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/LXc_uGVfC7U" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/LXc_uGVfC7U" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 5"></iframe>
         <div class="vl">Work #5</div>
       </div>
       <div class="vc">
-        <iframe src="https://www.youtube.com/embed/-9kPSBK1_fc" height="165" allowfullscreen
+        <iframe src="https://www.youtube.com/embed/-9kPSBK1_fc" height="170" allowfullscreen
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           loading="lazy" title="Work 6"></iframe>
         <div class="vl">Work #6</div>
@@ -406,7 +501,6 @@ body {
     <div class="pg-sub">믹싱 &amp; 마스터링, MR 제작, 피아노 세션까지 할 수 있는건 다 합니다.</div>
     <div class="callout">언제든 편하게 문의 부탁 드립니다. 감사합니다!</div>
     <div class="sh">서비스 목록</div>
-
     <div class="cb">
       <div class="ch"><div class="ct">일반 믹스</div><div class="cp">₩50,000</div></div>
       <div class="co"><span>에디팅 + 믹싱 (최소 1트랙 이상 / 최대 12트랙)</span></div>
